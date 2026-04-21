@@ -1,32 +1,25 @@
-import java.util.Random;
- public class TicTacToe {
-            public static void main(String[] args) {
+import java.util.Scanner;
 
-                // Step 1: Create Random object
-                Random rand = new Random();
+public class TicTacToeUC3 {
 
-                // Step 2: Toss (0 or 1)
-                int toss = rand.nextInt(2);
+    // Method to get user slot input
+    public static int getUserInput() {
+        Scanner sc = new Scanner(System.in);
 
-                // Step 3: Game state variables
-                char player1Symbol, player2Symbol;
-                String currentPlayer;
+        System.out.print("Enter a slot number (1-9): ");
+        int slot = sc.nextInt();
 
-                // Step 4: Assign symbols and decide first player
-                if (toss == 0) {
-                    player1Symbol = 'X';
-                    player2Symbol = 'O';
-                    currentPlayer = "Player 1";
-                } else {
-                    player1Symbol = 'O';
-                    player2Symbol = 'X';
-                    currentPlayer = "Player 2";
-                }
+        return slot; // return the entered value
+    }
 
-                // Step 5: Display results
-                System.out.println("Toss Result: " + (toss == 0 ? "Player 1 starts" : "Player 2 starts"));
-                System.out.println("Player 1 Symbol: " + player1Symbol);
-                System.out.println("Player 2 Symbol: " + player2Symbol);
-                System.out.println("Current Turn: " + currentPlayer);
-            }
+    public static void main(String[] args) {
+
+        // Call method and store result
+        int userSlot = getUserInput();
+
+        // Display the entered slot
+        System.out.println("You selected slot: " + userSlot);
+    }
+}
+
         }
