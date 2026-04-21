@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class TicTacToeUC3 {
+public class TicTacToe {
 
     // Method to get user slot input
     public static int getUserInput() {
