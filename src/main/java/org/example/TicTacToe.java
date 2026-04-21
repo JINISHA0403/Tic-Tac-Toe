@@ -1,21 +1,37 @@
-public class TicTacToeUC4 {
+public class TicTacToeUC5 {
 
-    // Method to convert slot to row and column
-    public static int[] convertSlotToIndex(int slot) {
-        int row = (slot - 1) / 3;
-        int col = (slot - 1) % 3;
+    // Method to validate move
+    public static boolean isValidMove(char[][] board, int row, int col) {
 
-        return new int[]{row, col};
+        // Check boundary (0–2)
+        if (row < 0 || row > 2 || col < 0 || col > 2) {
+            return false;
+        }
+
+        // Check if cell is empty
+        if (board[row][col] != '-') {
+            return false;
+        }
+
+        return true; // valid move
     }
 
     public static void main(String[] args) {
 
-        int slot = 5; // example input
+        // Sample board
+        char[][] board = {
+                {'-', '-', '-'},
+                {'-', 'X', '-'},
+                {'-', '-', '-'}
+        };
 
-        int[] index = convertSlotToIndex(slot);
+        int row = 1;
+        int col = 1;
 
-        System.out.println("Slot: " + slot);
-        System.out.println("Row: " + index[0]);
-        System.out.println("Column: " + index[1]);
+        if (isValidMove(board, row, col)) {
+            System.out.println("Move is valid ✅");
+        } else {
+            System.out.println("Invalid move ❌");
+        }
     }
 }
